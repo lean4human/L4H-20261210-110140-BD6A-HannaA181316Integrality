@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint q = 1 and all smaller integers are outside the implication’s premise. The smallest admitted value is q = 2.",
+      "clause": "integer-parameter",
+      "conclusion": "For each admissible q the conclusion covers every natural coefficient degree of the specified series and requires an integer coefficient at that degree.",
+      "definitions": "The family is indexed by the signed integer q. Its occurrence in rational power-series arithmetic is the canonical cast from ℤ to ℚ.",
+      "dependencies": "The premise controls the source quotient used by logarithm. The coefficient degree N remains independently quantified inside the resulting assertion.",
+      "hypotheses": "The sole parameter hypothesis is the strict bound q > 1, written 1 < q in Lean. It also ensures that the rational denominator q−1 is nonzero.",
+      "nonvacuity": "The integers 2 and 3 both satisfy the premise. They already identify two concrete source-related members of the same family.",
+      "quantifiers": "The source ranges over every integer q. The first binder in Lean is universal over ℤ, and the following implication restricts q to the same range.",
+      "scope_and_credit": "Paul D. Hanna’s sole COMMENTS conjecture supplies this unrestricted integer parameter range in OEIS A181316, archived internal revision #2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero branch is zero. Degree one uses the power zero and division by one, and its logarithm coefficient is q−1.",
+      "clause": "rational-logarithm",
+      "conclusion": "The coefficientwise definition creates the exact rational series in the argument of the source exponential, with coefficient zero in degree zero.",
+      "definitions": "The positive-degree rational coefficient is q−1 times the quotient (q^n−1)/(q−1) raised to n−1, divided by n. PowerSeries.mk places it at x^n.",
+      "dependencies": "PowerSeries.mk encodes the ordinary coefficient sequence. The formal exponential takes this series as its input, making the zero branch relevant to substitution.",
+      "hypotheses": "At positive n, the cast of n into ℚ is nonzero. The given bound q > 1 also makes the cast of q minus one nonzero.",
+      "nonvacuity": "At q = 2 the logarithm has linear coefficient one, so the positive-degree branch is exercised by an admitted parameter.",
+      "quantifiers": "For each admitted q, the defining sum runs over natural exponents n starting at 1. Lean PowerSeries.mk assigns a value to every natural index n.",
+      "scope_and_credit": "The OEIS COMMENTS formula fixes the multiplier, the quotient and both powers. The frozen Lean definition retains the literal rational expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the constant term of the outer exponential gives one. At degree one the logarithm supplies q−1 through the linear term of the exponential.",
+      "clause": "formal-exponential",
+      "conclusion": "The series A q is the outer exponential from the source, with constant coefficient equal to one and ordinary coefficients at all positive degrees.",
+      "definitions": "PowerSeries.subst takes the logarithmic series as the inner argument and PowerSeries.exp ℚ as the outer series, giving the formal exponential of the logarithm.",
+      "dependencies": "The construction uses the frozen logarithm and the rational Mathlib formal-series exponential and substitution. Analytic convergence plays no role in the statement.",
+      "hypotheses": "The logarithmic input has zero constant coefficient by its explicit degree-zero branch. This gives a well-defined formal composition over ℚ.",
+      "nonvacuity": "The argument has zero constant term for every q. At q = 3, its formal exponential begins with 1 + 2x, in agreement with the OEIS example.",
+      "quantifiers": "For each integer q satisfying the existing strict bound, the outer series is determined by a substitution. There is no additional series variable to quantify.",
+      "scope_and_credit": "This composition expresses the exponential explicitly written by Hanna. The frozen Lean helper A makes the construction precise over the rational numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural N includes zero, and the constant coefficient has witness z = 1. All positive degrees remain in the universal quantifier.",
+      "clause": "all-degrees-integrality",
+      "conclusion": "The positive assertion is that every ordinary coefficient is integral. The equality reads the coefficient itself, with no factorial scaling.",
+      "definitions": "PowerSeries.coeff N reads the ordinary coefficient of x to the N in A q. Equality to the rational cast of z expresses membership in the integers.",
+      "dependencies": "The coefficient readout uses A q from the preceding formal composition. The integer cast is in ℚ, the coefficient ring of the frozen target.",
+      "hypotheses": "The existing premise q > 1 governs the chosen series. There is no restriction on N and no additional positivity or coefficient hypothesis.",
+      "nonvacuity": "For q = 2 and N = 0, the admissible premise is satisfied and the indicated coefficient is one. The target also reaches every positive degree.",
+      "quantifiers": "After each admissible integer q, the assertion universally quantifies N over ℕ. The integer witness z is existential and may depend on both q and N.",
+      "scope_and_credit": "The all-degree positive conjecture belongs to Hanna. The fixed TrureTuring theorem result proves the same complete assertion in the affirmative direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e32ffb43988829b01b8c61e9f1c216aa5e1a90a5b84929d2de33fac9e4f64f27",
+  "repository": "lean4human/L4H-20261210-110140-BD6A-HannaA181316Integrality",
+  "reviewer_operation": "site-review-TUfN8s5BOeJnkiswd495swZshO3WdFqkGPBS0WIIxtQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the sole COMMENTS conjecture in the supplied OEIS A181316 entry against the frozen README and Target.lean. The four audit rows cover the full integer parameter domain and strict bound, the complete positive-degree logarithmic coefficient with zero constant term, its rational formal exponential, and integral ordinary coefficients at every natural degree. The entry’s q = 3 generating function and its q = 2 A180606 cross-reference are instances of the same assertion. The remaining entry sections give metadata, examples, and computation for the displayed sequence, and supply no additional proof obligation.",
+  "source_digest": "2af2b250d80e64684435af298079598cf6b7a616c19e8d2474cc2bb58d9c3392",
+  "target_id": "proposition"
+}

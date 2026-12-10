@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $q>1$, define the formal power series",
+      "id": "integer-parameter",
+      "lean_fragment": "∀ q : ℤ, 1 < q → ∀ N : ℕ, ∃ z : ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A_q(x)=\\exp\\left(\\sum_{n\\ge 1}(q-1)\\left(\\frac{q^n-1}{q-1}\\right)^{n-1}\\frac{x^n}{n}\\right).$$",
+      "id": "rational-logarithm",
+      "lean_fragment": "noncomputable def HannaA181316Target.logarithm (q : ℤ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if n = 0 then 0 else\n    ((q : ℚ) - 1) * (((q : ℚ) ^ n - 1) / ((q : ℚ) - 1)) ^ (n - 1) / (n : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum has zero constant term, so its formal exponential is well defined and has constant coefficient $1$.",
+      "id": "formal-exponential",
+      "lean_fragment": "noncomputable def HannaA181316Target.A (q : ℤ) : PowerSeries ℚ :=\n  PowerSeries.subst (HannaA181316Target.logarithm q) (PowerSeries.exp ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every ordinary coefficient of $A_q(x)$ is an integer, including the constant coefficient. Explicitly, prove\n$$\\forall q\\in\\mathbb{Z},\\ q>1,\\quad \\forall N\\in\\mathbb{N},\\quad [x^N]A_q(x)\\in\\mathbb{Z}.$$",
+      "id": "all-degrees-integrality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ q : ℤ, 1 < q → ∀ N : ℕ, ∃ z : ℤ, PowerSeries.coeff N (HannaA181316Target.A q) = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6574d150fcb197f68d5f6e036fdf5abdc49b5d77",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition formalizes the complete all-parameter question over rational formal power series. It includes degree zero and expresses integrality by an integer witness for each ordinary coefficient.",
+      "credit": "Paul D. Hanna posed the conjecture in the COMMENTS of OEIS A181316, an entry dated October 31, 2010. TrureTuring supplies the later full formal proof in HannaA181316Integrality.result at the registered fixed commit.",
+      "motivation": "The formula puts the ordinary generating functions of A180606 and A181316 into one family. Hanna asks whether integrality persists for every allowed integer parameter despite the divisions in the logarithm and the formal exponential.",
+      "statement": "For every integer $q>1$, define the formal power series\n$$A_q(x)=\\exp\\left(\\sum_{n\\ge 1}(q-1)\\left(\\frac{q^n-1}{q-1}\\right)^{n-1}\\frac{x^n}{n}\\right).$$\nProve that every ordinary coefficient of $A_q(x)$ is an integer, including the constant coefficient. Explicitly, prove\n$$\\forall q\\in\\mathbb{Z},\\ q>1,\\quad \\forall N\\in\\mathbb{N},\\quad [x^N]A_q(x)\\in\\mathbb{Z}.$$",
+      "title": "Hanna’s all-parameter integrality conjecture for OEIS A181316"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题在有理数形式幂级数上形式化完整的全参数猜想。它覆盖零次及所有正次数，并用逐系数存在整型见证表达整性。",
+      "credit": "Paul D. Hanna 在 OEIS A181316 的 COMMENTS 栏提出猜想，该条目的作者栏日期为 2010 年 10 月 31 日。TrureTuring 在固定提交中的 HannaA181316Integrality.result 给出完整形式化证明。",
+      "motivation": "同一形式幂级数族包含 OEIS A180606 与 A181316 的普通生成函数。Hanna 询问对所有允许的整数参数，尽管对数级数和形式指数涉及除法，所得系数是否仍为整数。",
+      "statement": "对每个整数 $q>1$，定义形式幂级数\n$$A_q(x)=\\exp\\left(\\sum_{n\\ge 1}(q-1)\\left(\\frac{q^n-1}{q-1}\\right)^{n-1}\\frac{x^n}{n}\\right).$$\n证明 $A_q(x)$ 的所有普通系数都是整数，包括常数项。具体而言，证明\n$$\\forall q\\in\\mathbb{Z},\\ q>1,\\quad \\forall N\\in\\mathbb{N},\\quad [x^N]A_q(x)\\in\\mathbb{Z}.$$",
+      "title": "Hanna 的 OEIS A181316 全参数整系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110140-BD6A-HannaA181316Integrality",
+  "review_scope": {
+    "boundary_cases": "The strict bound admits q = 2 and excludes q = 1. The logarithmic degree zero is zero, the degree-one input is q−1, and the outer degree zero is one.",
+    "correspondence": {
+      "conclusion": "Every ordinary coefficient of the specified exponential is the rational image of an integer. The target asserts this positive direction at every degree, including zero.",
+      "correspondence": "The integer q binder and strict implication encode the source parameter. PowerSeries.mk and subst encode the logarithm and its exponential, and coeff with the integer cast encodes an ordinary integral coefficient.",
+      "definitions": "The source summation is the rational logarithmic coefficient formula for positive n, with constant term zero. The frozen definition substitutes that input into the rational formal exponential.",
+      "hypotheses": "The theorem assumes exactly that q is an integer greater than one. The logarithmic summation starts at one by definition, and the target degree is any natural number.",
+      "reviewer": "site-review-TUfN8s5BOeJnkiswd495swZshO3WdFqkGPBS0WIIxtQ",
+      "scope": "The source poses one full-family conjecture. Its q = 3 entry and the q = 2 A180606 cross-reference are specializations, both covered by the same proposition.",
+      "source_statement": "The sole COMMENTS conjecture in OEIS A181316, archived as internal revision #2, asserts that the displayed exponential is an integer series for all integer q greater than one."
+    },
+    "dependencies": "The frozen target imports the Mathlib formal power-series exponential and substitution. The previously established full result is evidence for a separate proof submission at its fixed upstream revision.",
+    "domains": "The parameter and coefficient witness lie in ℤ, the logarithm and exponential have coefficients in ℚ, and their degree indices lie in ℕ.",
+    "nonvacuity": "The parameter q = 3 satisfies the premise, with the original OEIS example beginning at constant term one. The q = 2 cross-reference gives another admitted parameter.",
+    "preparer": "site-publication-6574d150fcb197f68d5f6e036fdf5abdc49b5d77",
+    "reviewer": "site-review-TUfN8s5BOeJnkiswd495swZshO3WdFqkGPBS0WIIxtQ",
+    "source_sha256": "2af2b250d80e64684435af298079598cf6b7a616c19e8d2474cc2bb58d9c3392",
+    "target_digest": "7842b855abdd22c7f288d8b40023c1439a51e2d91264d5bcacbadc2f844a53e9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A181316, COMMENTS, sole conjecture (archived internal revision #2). The entry's generating function specializes to q=3, and CROSSREFS gives A180606 for q=2. AUTHOR credits Paul D. Hanna, Oct 31 2010.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the integrality conjecture in OEIS A181316. The TrureTuring project has a formal proof of the full conjecture in D5.S1.Recurrence.Algebraic.HannaA181316Integrality.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "6574d150fcb197f68d5f6e036fdf5abdc49b5d77",
+    "sha256": "2af2b250d80e64684435af298079598cf6b7a616c19e8d2474cc2bb58d9c3392"
+  },
+  "source_digest": "2af2b250d80e64684435af298079598cf6b7a616c19e8d2474cc2bb58d9c3392",
+  "sources": {
+    "README.md": {
+      "sha256": "2af2b250d80e64684435af298079598cf6b7a616c19e8d2474cc2bb58d9c3392"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\nnoncomputable def HannaA181316Target.logarithm (q : ℤ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if n = 0 then 0 else\n    ((q : ℚ) - 1) * (((q : ℚ) ^ n - 1) / ((q : ℚ) - 1)) ^ (n - 1) / (n : ℚ)\n\nnoncomputable def HannaA181316Target.A (q : ℤ) : PowerSeries ℚ :=\n  PowerSeries.subst (HannaA181316Target.logarithm q) (PowerSeries.exp ℚ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℤ, 1 < q → ∀ N : ℕ, ∃ z : ℤ, PowerSeries.coeff N (HannaA181316Target.A q) = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "7842b855abdd22c7f288d8b40023c1439a51e2d91264d5bcacbadc2f844a53e9"
+  },
+  "target_id": "proposition"
+}
