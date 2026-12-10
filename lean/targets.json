@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110140-BD6A-HannaA181316Integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $q>1$, define the formal power series\n$$A_q(x)=\\exp\\left(\\sum_{n\\ge 1}(q-1)\\left(\\frac{q^n-1}{q-1}\\right)^{n-1}\\frac{x^n}{n}\\right).$$\nProve that every ordinary coefficient of $A_q(x)$ is an integer, including the constant coefficient. Explicitly, prove\n$$\\forall q\\in\\mathbb{Z},\\ q>1,\\quad \\forall N\\in\\mathbb{N},\\quad [x^N]A_q(x)\\in\\mathbb{Z}.$$",
+          "title": "Hanna’s all-parameter integrality conjecture for OEIS A181316",
+          "value": "The conjecture asks for integrality throughout a single family of formal exponentials, including the sequences A180606 and A181316. It requires cancellation of the denominators from both the logarithmic factors $1/n$ and the factorials in the formal exponential for every allowed parameter and degree."
+        },
+        "zh": {
+          "statement": "对每个整数 $q>1$，定义形式幂级数\n$$A_q(x)=\\exp\\left(\\sum_{n\\ge 1}(q-1)\\left(\\frac{q^n-1}{q-1}\\right)^{n-1}\\frac{x^n}{n}\\right).$$\n证明 $A_q(x)$ 的所有普通系数都是整数，包括常数项。具体而言，证明\n$$\\forall q\\in\\mathbb{Z},\\ q>1,\\quad \\forall N\\in\\mathbb{N},\\quad [x^N]A_q(x)\\in\\mathbb{Z}.$$",
+          "title": "Hanna 的 OEIS A181316 全参数整系数猜想",
+          "value": "此猜想要求一个形式指数级数族的全部系数具有整性，其中包括数列 A180606 与 A181316。对每个允许的参数和次数，它要求消去对数级数中因子 $1/n$ 与形式指数中阶乘所产生的分母。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A181316, COMMENTS, sole conjecture (archived internal revision #2). The entry's generating function specializes to q=3, and CROSSREFS gives A180606 for q=2. AUTHOR credits Paul D. Hanna, Oct 31 2010.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the integrality conjecture in OEIS A181316. The TrureTuring project has a formal proof of the full conjecture in D5.S1.Recurrence.Algebraic.HannaA181316Integrality.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "6574d150fcb197f68d5f6e036fdf5abdc49b5d77",
+        "sha256": "2af2b250d80e64684435af298079598cf6b7a616c19e8d2474cc2bb58d9c3392"
+      },
+      "state": "preparing",
+      "target_digest": "7842b855abdd22c7f288d8b40023c1439a51e2d91264d5bcacbadc2f844a53e9"
+    }
+  }
 }
