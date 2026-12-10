@@ -24,6 +24,30 @@
           "value": "此猜想要求一个形式指数级数族的全部系数具有整性，其中包括数列 A180606 与 A181316。对每个允许的参数和次数，它要求消去对数级数中因子 $1/n$ 与形式指数中阶乘所产生的分母。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict bound admits q = 2 and excludes q = 1. The logarithmic degree zero is zero, the degree-one input is q−1, and the outer degree zero is one.",
+        "correspondence": {
+          "conclusion": "Every ordinary coefficient of the specified exponential is the rational image of an integer. The target asserts this positive direction at every degree, including zero.",
+          "correspondence": "The integer q binder and strict implication encode the source parameter. PowerSeries.mk and subst encode the logarithm and its exponential, and coeff with the integer cast encodes an ordinary integral coefficient.",
+          "definitions": "The source summation is the rational logarithmic coefficient formula for positive n, with constant term zero. The frozen definition substitutes that input into the rational formal exponential.",
+          "hypotheses": "The theorem assumes exactly that q is an integer greater than one. The logarithmic summation starts at one by definition, and the target degree is any natural number.",
+          "reviewer": "site-review-TUfN8s5BOeJnkiswd495swZshO3WdFqkGPBS0WIIxtQ",
+          "scope": "The source poses one full-family conjecture. Its q = 3 entry and the q = 2 A180606 cross-reference are specializations, both covered by the same proposition.",
+          "source_statement": "The sole COMMENTS conjecture in OEIS A181316, archived as internal revision #2, asserts that the displayed exponential is an integer series for all integer q greater than one."
+        },
+        "dependencies": "The frozen target imports the Mathlib formal power-series exponential and substitution. The previously established full result is evidence for a separate proof submission at its fixed upstream revision.",
+        "domains": "The parameter and coefficient witness lie in ℤ, the logarithm and exponential have coefficients in ℚ, and their degree indices lie in ℕ.",
+        "evidence": {
+          "audit_sha256": "38efacdfae6efb4329d57ceae35c43267236030937ff67f66a4526a90016d39d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e32ffb43988829b01b8c61e9f1c216aa5e1a90a5b84929d2de33fac9e4f64f27"
+        },
+        "nonvacuity": "The parameter q = 3 satisfies the premise, with the original OEIS example beginning at constant term one. The q = 2 cross-reference gives another admitted parameter.",
+        "preparer": "site-publication-6574d150fcb197f68d5f6e036fdf5abdc49b5d77",
+        "reviewer": "site-review-TUfN8s5BOeJnkiswd495swZshO3WdFqkGPBS0WIIxtQ",
+        "source_sha256": "2af2b250d80e64684435af298079598cf6b7a616c19e8d2474cc2bb58d9c3392",
+        "target_digest": "7842b855abdd22c7f288d8b40023c1439a51e2d91264d5bcacbadc2f844a53e9"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "6574d150fcb197f68d5f6e036fdf5abdc49b5d77",
         "sha256": "2af2b250d80e64684435af298079598cf6b7a616c19e8d2474cc2bb58d9c3392"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7842b855abdd22c7f288d8b40023c1439a51e2d91264d5bcacbadc2f844a53e9"
     }
   }
